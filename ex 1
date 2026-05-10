@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Programa Par ou Ímpar</title>
+</head>
+<body>
+    <h1>Programa Par ou Ímpar</h1>
+    <p>Número: <input type="number" id="inNumero"></p>
+    <input type="button" value="Verificar se é Par ou Ímpar" id="btVerificar">
+    <h3 id="outResposta"></h3>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+function verificarParImpar() {
+    var inNumero = document.getElementById("inNumero");
+    var outResposta = document.getElementById("outResposta");
+
+    var numero = Number(inNumero.value);
+
+    if (numero == 0 || isNaN(numero)) {
+        alert("Digite un número válido...");
+        inNumero.focus();
+        return;
+    }
+
+    if (numero % 2 == 0) {
+        outResposta.textContent = "Resposta: " + numero + " é Par";
+    } else {
+        outResposta.textContent = "Resposta: " + numero + " é Ímpar";
+    }
+}
+
+var btVerificar = document.getElementById("btVerificar");
+btVerificar.addEventListener("click", verificarParImpar);
